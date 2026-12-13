@@ -135,8 +135,11 @@ jobs:
       #
       # Prerelease tags only dry-run -- the API validates the submission and
       # reports back, but nothing is filed.
+      # Only the original project owns the "swnr" listing on foundryvtt.com.
+      # Forks release to their own GitHub releases only.
       - name: Publish to the Foundry VTT package registry
         id: foundry-release
+        if: github.repository == 'wintersleepAI/swnr'
         uses: cs96and/FoundryVTT-release-package@e27cef796b4dd34493c1bc29e00fc772b89715d6 # v1.0.3
         with:
           package-token: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}

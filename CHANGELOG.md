@@ -5,7 +5,8 @@ All notable changes to the Systems Without Number Redux (SWNR) system for Foundr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.4.0] Unreleased - Iron Table fork
+- This fork (micahwaters2121-byte/swnr) now updates from its own GitHub releases instead of the original project, so Foundry's Update button no longer replaces it with the unforked system.
 - New **Game** world setting (top of the system settings): Stars, Worlds, Cities or Ashes Without Number, or Custom. Picking a game applies that game's rule toggles (trauma, CWN armor, cyberware, Access, stress, AWN vehicles and gear condition), currency preset and language preset in one step, then reloads. The individual toggles stay editable for homebrew. Defaults to Custom, so existing worlds are unchanged.
 - The active game is added to the page as a `swnr-game-<game>` body class and is available to code as `swnr.gameMode.getGameMode()`, for per-game theming and rules.
 - Currency presets can now be applied from code via `applyCurrencyPreset()`.
