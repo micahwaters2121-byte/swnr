@@ -1,0 +1,28 @@
+name: 'Expert'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: sws4H4ELXD34L2hb
+system:
+  description: '<p>Attack bonus is half your level, rounded down. Take a free non-combat focus tied to your background. Once per scene, reroll a failed non-combat skill check. Gain an extra skill point each level for non-combat, non-psychic skills.</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: half
+    hpPerLevel: 0
+    partial: false
+    doubledAttack: none
+    doubledHpPerLevel: 0
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: Xnw6GcrXNeiaJ0LZ
+sort: 0
+_key: '!items!Xnw6GcrXNeiaJ0LZ'

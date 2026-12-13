@@ -1,0 +1,28 @@
+name: 'Warrior'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: sws4H4ELXD34L2hb
+system:
+  description: '<p>Attack bonus equals your level. Gain 2 extra maximum hit points every level. Take a free combat focus tied to your background. Once per scene, as an Instant, negate an attack roll that hit you or turn your own missed attack into a hit.</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: full
+    hpPerLevel: 2
+    partial: false
+    doubledAttack: none
+    doubledHpPerLevel: 0
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: w8nuYLhdad4gVS54
+sort: 0
+_key: '!items!w8nuYLhdad4gVS54'

@@ -1,0 +1,28 @@
+name: 'Partial Expert'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: pASyHKNQ4xMYqNEV
+system:
+  description: '<p>Adventurer partial class. Treated as an Expert, with Quick Learner but not Masterful Expertise. Extra Expert focus pick at level 1.</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: half
+    hpPerLevel: 0
+    partial: true
+    doubledAttack: none
+    doubledHpPerLevel: 0
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: oOg62MMB6VCSaUt5
+sort: 0
+_key: '!items!oOg62MMB6VCSaUt5'

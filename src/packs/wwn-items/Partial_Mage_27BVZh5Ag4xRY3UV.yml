@@ -1,0 +1,28 @@
+name: 'Partial Mage'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: pASyHKNQ4xMYqNEV
+system:
+  description: '<p>Adventurer partial class. Pick an arcane tradition; its powers are limited for partial mages as the tradition describes. If you take Partial Mage twice (two traditions), use the full Mage hit dice and attack bonus.</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: half
+    hpPerLevel: 0
+    partial: true
+    doubledAttack: mage
+    doubledHpPerLevel: -1
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: 27BVZh5Ag4xRY3UV
+sort: 0
+_key: '!items!27BVZh5Ag4xRY3UV'

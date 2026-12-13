@@ -1,0 +1,28 @@
+name: 'Mage'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: pASyHKNQ4xMYqNEV
+system:
+  description: '<p>Hit dice are 1d6-1 per level. Attack bonus +0, rising to +1 at level 5 and +2 at level 10. Pick an arcane tradition (add the Arcane Tradition feature and your tradition''s Effort feature).</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: mage
+    hpPerLevel: -1
+    partial: false
+    doubledAttack: none
+    doubledHpPerLevel: 0
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: SgSCBL60fGaSN8yO
+sort: 0
+_key: '!items!SgSCBL60fGaSN8yO'

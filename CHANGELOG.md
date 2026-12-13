@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New **Game** world setting (top of the system settings): Stars, Worlds, Cities or Ashes Without Number, or Custom. Picking a game applies that game's rule toggles (trauma, CWN armor, cyberware, Access, stress, AWN vehicles and gear condition), currency preset and language preset in one step, then reloads. The individual toggles stay editable for homebrew. Defaults to Custom, so existing worlds are unchanged.
 - The active game is added to the page as a `swnr-game-<game>` body class and is available to code as `swnr.gameMode.getGameMode()`, for per-game theming and rules.
 - Currency presets can now be applied from code via `applyCurrencyPreset()`.
+- **Class automation.** Features have a new *Class* type and a *Class Progression* section (attack bonus progression, extra HP per level, partial class). A character's attack bonus is now calculated from its classes, partial classes and Edges (best progression wins) and shown read-only on the sheet, and the HP level-up roll adds the class HP bonus (Warrior and Partial Warrior +2, WWN Mage -1). Characters with none of these keep their typed attack bonus.
+- New **Classes** folders in the SWN Items and WWN Items compendiums: Warrior, Expert, Psychic/Mage and the Adventurer partial classes. Two WWN Partial Mages use the full Mage chart.
+- CWN and AWN: *On Target* now sets the attack bonus to full level and *Hard to Kill* adds +2 HP per level. In Cities and Ashes worlds (Game setting), characters without On Target get the half-level attack bonus automatically.
 
 ## [2.3.3] 2026-09-05 AWN Compendium and fixes
 - Fix on attack roll failing if first attribute was ask and second was set.
