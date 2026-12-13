@@ -1,0 +1,167 @@
+/**
+ * Game mode: a single world setting that selects which Without Number game
+ * the world runs (Stars, Worlds, Cities or Ashes).
+ *
+ * Choosing a game applies that game's preset to the individual rule toggles,
+ * the currency settings and the language list. The individual toggles stay
+ * editable afterwards, so a GM can still homebrew. "custom" applies nothing
+ * and is the default, so existing worlds are unchanged until a GM picks a game.
+ *
+ * Other code (sheets, themes, class automation) should read the active game
+ * through getGameMode() rather than the setting directly.
+ */
+
+import { addLanguagePreset, applyCurrencyPreset } from "./register-settings.mjs";
+
+/** Setting key. */
+export const GAME_MODE_SETTING = "gameMode";
+
+/** The games this system supports, in display order. */
+export const GAME_MODES = ["swn", "wwn", "cwn", "awn"];
+
+/**
+ * Rule toggles applied for each game. Keys are swnr setting keys.
+ * Any toggle not listed for a game is left as it is.
+ */
+export const GAME_MODE_PRESETS = {
+  swn: {
+    toggles: {
+      useTrauma: false,
+      useCWNArmor: false,
+      useCWNCyber: true,
+      showAccess: false,
+      useStress: false,
+      useAWNVehicle: false,
+      useAWNGearCondition: false,
+    },
+    currency: "swn",
+    languages: "earth",
+  },
+  wwn: {
+    toggles: {
+      useTrauma: false,
+      useCWNArmor: false,
+      useCWNCyber: false,
+      showAccess: false,
+      useStress: false,
+      useAWNVehicle: false,
+      useAWNGearCondition: false,
+    },
+    currency: "wwn",
+    languages: "wwn",
+  },
+  cwn: {
+    toggles: {
+      useTrauma: true,
+      useCWNArmor: true,
+      useCWNCyber: true,
+      showAccess: true,
+      useStress: false,
+      useAWNVehicle: false,
+      useAWNGearCondition: false,
+    },
+    currency: "cwn",
+    languages: "earth",
+  },
+  awn: {
+    toggles: {
+      useTrauma: true,
+      useCWNArmor: false,
+      useCWNCyber: false,
+      showAccess: false,
+      useStress: true,
+      useAWNVehicle: true,
+      useAWNGearCondition: true,
+    },
+    currency: "awn",
+    languages: "earth",
+  },
+};
+
+/**
+ * Register the game mode setting. Call during init, after registerSettings().
+ */
+export function registerGameModeSetting() {
+  const choices = { custom: "swnr.settings.gameModes.custom" };
+  for (const mode of GAME_MODES) {choices[mode] = `swnr.settings.gameModes.${mode}`;}
+
+  game.settings.register("swnr", GAME_MODE_SETTING, {
+    name: "swnr.settings.gameMode",
+    hint: "swnr.settings.gameModeHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices,
+    default: "custom",
+    onChange: onGameModeChange,
+  });
+}
+
+/**
+ * The active game, or "custom" when no game has been chosen.
+ * @returns {"custom"|"swn"|"wwn"|"cwn"|"awn"}
+ */
+export function getGameMode() {
+  try {
+    return game.settings.get("swnr", GAME_MODE_SETTING) ?? "custom";
+  } catch {
+    // Setting not registered yet (very early in init).
+    return "custom";
+  }
+}
+
+/**
+ * Whether a given game is the active one.
+ * @param {string} mode
+ */
+export function isGameMode(mode) {
+  return getGameMode() === mode;
+}
+
+/**
+ * Add a `swnr-game-<mode>` class to the document body so styles can be themed
+ * per game. Safe to call repeatedly.
+ */
+export function applyGameModeBodyClass() {
+  const body = globalThis.document?.body;
+  if (!body) {return;}
+  for (const mode of ["custom", ...GAME_MODES]) {body.classList.remove(`swnr-game-${mode}`);}
+  body.classList.add(`swnr-game-${getGameMode()}`);
+}
+
+/**
+ * Apply a game's preset to the world settings. GM only.
+ * @param {string} mode
+ */
+export async function applyGameModePreset(mode) {
+  const preset = GAME_MODE_PRESETS[mode];
+  if (!preset) {return;}
+
+  await Promise.all(
+    Object.entries(preset.toggles).map(([key, value]) =>
+      game.settings.set("swnr", key, value)
+    )
+  );
+  if (preset.currency) {await applyCurrencyPreset(preset.currency);}
+  if (preset.languages) {
+    await game.settings.set("swnr", "languagePresetSelector", preset.languages);
+    addLanguagePreset(preset.languages);
+  }
+}
+
+/**
+ * Setting change handler. Every client receives it; only the active GM writes
+ * the preset, then each client reloads so sheets and data pick up the change.
+ * @param {string} mode
+ */
+async function onGameModeChange(mode) {
+  applyGameModeBodyClass();
+  if (mode !== "custom" && game.users?.activeGM?.isSelf) {
+    await applyGameModePreset(mode);
+    const label = game.i18n.localize(`swnr.settings.gameModes.${mode}`);
+    ui.notifications?.info(game.i18n.format("swnr.settings.gameModeApplied", { game: label }));
+  }
+  // Other clients wait a moment so the GM's preset writes land before they reload.
+  const isWriter = game.users?.activeGM?.isSelf;
+  setTimeout(() => foundry.utils.debouncedReload(), isWriter ? 0 : 2000);
+}

@@ -5,6 +5,11 @@ All notable changes to the Systems Without Number Redux (SWNR) system for Foundr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+- New **Game** world setting (top of the system settings): Stars, Worlds, Cities or Ashes Without Number, or Custom. Picking a game applies that game's rule toggles (trauma, CWN armor, cyberware, Access, stress, AWN vehicles and gear condition), currency preset and language preset in one step, then reloads. The individual toggles stay editable for homebrew. Defaults to Custom, so existing worlds are unchanged.
+- The active game is added to the page as a `swnr-game-<game>` body class and is available to code as `swnr.gameMode.getGameMode()`, for per-game theming and rules.
+- Currency presets can now be applied from code via `applyCurrencyPreset()`.
+
 ## [2.3.3] 2026-09-05 AWN Compendium and fixes
 - Fix on attack roll failing if first attribute was ask and second was set.
 - Weapon attack bonus accepts a dice formula or an annotated number (e.g. `1d4`, `2[cyberarm]`) instead of a plain number. Existing values are converted automatically. (Thanks @pandanielxd)

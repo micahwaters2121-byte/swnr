@@ -350,6 +350,7 @@ export const registerSettings = function () {
 export const getGameSettings = function () {
   let settings = {
     systemMigrationVersion: game.settings.get("swnr", "systemMigrationVersion"),
+    gameMode: game.settings.get("swnr", "gameMode"),
     useHomebrewLuckSave: game.settings.get("swnr", "useHomebrewLuckSave"),
     useRollNPCHD: game.settings.get("swnr", "useRollNPCHD"),
     addShockMessage: game.settings.get("swnr", "addShockMessage"),
@@ -513,66 +514,7 @@ class CurrencySubmenuApplicationClass extends HandlebarsApplicationMixin(Applica
       event.target.value = "none";
       return;
     }
-    // - Set the base currency name and encumbrance
-    if (value === "swn") {
-      game.settings.set("swnr", "baseCurrencyName", "Credits");
-      game.settings.set("swnr", "baseCurrencyEnc", 0);
-      game.settings.set("swnr", "customCurrencyName0", "");
-      game.settings.set("swnr", "customCurrencyName1", "");
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "cwn") {
-      game.settings.set("swnr", "baseCurrencyName", "Dollars");
-      game.settings.set("swnr", "baseCurrencyEnc", 0);
-      game.settings.set("swnr", "customCurrencyName0", "");
-      game.settings.set("swnr", "customCurrencyName1", "");
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "awn") {
-      game.settings.set("swnr", "baseCurrencyName", "Gold Escudo");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Silver Peso");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", 10);
-      game.settings.set("swnr", "customCurrencyName1", "Mandate Credit");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 10);
-      game.settings.set("swnr", "customCurrencyName2", "Ration");
-      game.settings.set("swnr", "customCurrencyEnc2", 1);
-      game.settings.set("swnr", "customCurrencyConversionRate2", 10);
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "wwn") {
-      game.settings.set("swnr", "baseCurrencyName", "Silver");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Gold");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", -10);
-      game.settings.set("swnr", "customCurrencyName1", "Copper");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 0);
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "ose") {
-      game.settings.set("swnr", "baseCurrencyName", "Gold");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Silver");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", 10);
-      game.settings.set("swnr", "customCurrencyName1", "Copper");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 100);
-      game.settings.set("swnr", "customCurrencyName2", "Platinum");
-      game.settings.set("swnr", "customCurrencyEnc2", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate2", -5);
-      game.settings.set("swnr", "customCurrencyName3", "Electrum");
-      game.settings.set("swnr", "customCurrencyEnc3", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate3", 2);
-      game.settings.set("swnr", "customCurrencyName4", "");
-    }
+    await applyCurrencyPreset(value);
     foundry.utils.debouncedReload();        
   }
 
@@ -606,4 +548,73 @@ class CurrencySubmenuApplicationClass extends HandlebarsApplicationMixin(Applica
       }
     }
   }
+}
+/**
+ * Overwrite the world currency settings with a named preset.
+ * @param {"swn"|"cwn"|"awn"|"wwn"|"ose"} value - The preset to load
+ * @returns {Promise<void>}
+ */
+export async function applyCurrencyPreset(value) {
+  const sets = [];
+  const set = (key, v) => sets.push(game.settings.set("swnr", key, v));
+  if (value === "swn") {
+    set("baseCurrencyName", "Credits");
+    set("baseCurrencyEnc", 0);
+    set("customCurrencyName0", "");
+    set("customCurrencyName1", "");
+    set("customCurrencyName2", "");
+    set("customCurrencyName3", "");
+    set("customCurrencyName4", "");
+  } else if (value === "cwn") {
+    set("baseCurrencyName", "Dollars");
+    set("baseCurrencyEnc", 0);
+    set("customCurrencyName0", "");
+    set("customCurrencyName1", "");
+    set("customCurrencyName2", "");
+    set("customCurrencyName3", "");
+    set("customCurrencyName4", "");
+  } else if (value === "awn") {
+    set("baseCurrencyName", "Gold Escudo");
+    set("baseCurrencyEnc", 100);
+    set("customCurrencyName0", "Silver Peso");
+    set("customCurrencyEnc0", 100);
+    set("customCurrencyConversionRate0", 10);
+    set("customCurrencyName1", "Mandate Credit");
+    set("customCurrencyEnc1", 100);
+    set("customCurrencyConversionRate1", 10);
+    set("customCurrencyName2", "Ration");
+    set("customCurrencyEnc2", 1);
+    set("customCurrencyConversionRate2", 10);
+    set("customCurrencyName3", "");
+    set("customCurrencyName4", "");
+  } else if (value === "wwn") {
+    set("baseCurrencyName", "Silver");
+    set("baseCurrencyEnc", 100);
+    set("customCurrencyName0", "Gold");
+    set("customCurrencyEnc0", 100);
+    set("customCurrencyConversionRate0", -10);
+    set("customCurrencyName1", "Copper");
+    set("customCurrencyEnc1", 100);
+    set("customCurrencyConversionRate1", 0);
+    set("customCurrencyName2", "");
+    set("customCurrencyName3", "");
+    set("customCurrencyName4", "");
+  } else if (value === "ose") {
+    set("baseCurrencyName", "Gold");
+    set("baseCurrencyEnc", 100);
+    set("customCurrencyName0", "Silver");
+    set("customCurrencyEnc0", 100);
+    set("customCurrencyConversionRate0", 10);
+    set("customCurrencyName1", "Copper");
+    set("customCurrencyEnc1", 100);
+    set("customCurrencyConversionRate1", 100);
+    set("customCurrencyName2", "Platinum");
+    set("customCurrencyEnc2", 100);
+    set("customCurrencyConversionRate2", -5);
+    set("customCurrencyName3", "Electrum");
+    set("customCurrencyEnc3", 100);
+    set("customCurrencyConversionRate3", 2);
+    set("customCurrencyName4", "");
+  }
+  await Promise.all(sets);
 }
