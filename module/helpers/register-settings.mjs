@@ -3,7 +3,7 @@
  * @param {string} preset - The preset type ("none", "earth", "wwn", "both")
  * @returns {Array<string>} Array of language names
  */
-function getLanguagePresetList(preset) {
+export function getLanguagePresetList(preset) {
   const earthLanguages = [
     "English", "Mandarin Chinese", "Hindi", "Spanish", "French",
     "Standard Arabic", "Bengali", "Portuguese", "Russian", "Japanese"
