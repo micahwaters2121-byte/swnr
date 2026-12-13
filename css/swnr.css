@@ -740,6 +740,686 @@
   font-size: 0.9em;
 }
 
+/* Per-game sheet themes (body.swnr-theme-<game>) */
+@font-face {
+  font-family: "SWNR Cinzel";
+  src: url("../assets/fonts/Cinzel[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Orbitron";
+  src: url("../assets/fonts/Orbitron[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Rajdhani";
+  src: url("../assets/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Share Tech Mono";
+  src: url("../assets/fonts/ShareTechMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Black Ops One";
+  src: url("../assets/fonts/BlackOpsOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Special Elite";
+  src: url("../assets/fonts/SpecialElite-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+body.swnr-theme-wwn .application.swnr {
+  color-scheme: light;
+  --background: #efe2c2;
+  --color-text-primary: #2b1d0e;
+  --color-text-secondary: #6b5233;
+  --color-text-emphatic: #8a1c1c;
+  --color-border: #9c7a4b;
+  --color-header-background: linear-gradient(180deg, #5a1414 0%, #3d0d0d 100%);
+  --input-background-color: rgba(255, 250, 235, 0.65);
+  --input-text-color: #2b1d0e;
+  --input-border-color: #9c7a4b;
+  --input-focus-outline-color: #8a1c1c;
+  --button-background-color: rgba(122, 82, 36, 0.1);
+  --button-border-color: #9c7a4b;
+  --button-text-color: #2b1d0e;
+  --button-hover-background-color: #8a1c1c;
+  --button-hover-text-color: #efe2c2;
+  --color-form-label: #2b1d0e;
+  --color-form-hint: #6b5233;
+  --color-text-dark-primary: #2b1d0e;
+  --color-text-dark-secondary: #6b5233;
+  --color-text-light-primary: #2b1d0e;
+  --color-text-light-6: #6b5233;
+  --color-border-dark: #9c7a4b;
+  --color-border-dark-tertiary: #9c7a4b;
+  --color-border-light-primary: #9c7a4b;
+  --color-bg-option: rgba(255, 250, 235, 0.65);
+  --color-bg-btn: rgba(122, 82, 36, 0.1);
+  --swnr-c-dark: #2b1d0e;
+  --swnr-c-faint: rgba(122, 82, 36, 0.1);
+  --swnr-c-beige: #6b5233;
+  --swnr-c-tan: #6b5233;
+  --swnr-c-groove: #9c7a4b;
+  --border-color: #9c7a4b;
+  --font-color: #2b1d0e;
+  --second-font-color: #6b5233;
+  --active-font-color: #8a1c1c;
+  --input-focus-color: #8a1c1c;
+  --accent-color: #8a1c1c;
+  --portrait-icon-color: #8a1c1c;
+  color: #2b1d0e;
+  background: radial-gradient(ellipse at center, rgba(255, 248, 225, 0.55) 0%, rgba(160, 120, 60, 0.18) 100%), #efe2c2;
+  border-color: #9c7a4b;
+}
+
+body.swnr-theme-wwn .application.swnr .window-header {
+  background: linear-gradient(180deg, #5a1414 0%, #3d0d0d 100%);
+  color: #f3e6c4;
+  border-bottom: 1px solid #8a1c1c;
+  font-family: "SWNR Cinzel", "Cinzel", serif;
+  letter-spacing: 0.04em;
+}
+
+body.swnr-theme-wwn .application.swnr .window-content {
+  background: transparent;
+  color: #2b1d0e;
+}
+
+body.swnr-theme-wwn .application.swnr .sheet-header h1,
+body.swnr-theme-wwn .application.swnr .sheet-header .charname input,
+body.swnr-theme-wwn .application.swnr .sheet-header input[name=name],
+body.swnr-theme-wwn .application.swnr h1, body.swnr-theme-wwn .application.swnr h2, body.swnr-theme-wwn .application.swnr h3, body.swnr-theme-wwn .application.swnr h4, body.swnr-theme-wwn .application.swnr legend,
+body.swnr-theme-wwn .application.swnr nav.tabs .item,
+body.swnr-theme-wwn .application.swnr nav.sheet-tabs .item,
+body.swnr-theme-wwn .application.swnr .items-header,
+body.swnr-theme-wwn .application.swnr .resource-label {
+  font-family: "SWNR Cinzel", "Cinzel", serif;
+  color: #2b1d0e;
+  text-shadow: none;
+}
+
+body.swnr-theme-wwn .application.swnr nav.tabs,
+body.swnr-theme-wwn .application.swnr nav.sheet-tabs {
+  border-color: #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr nav.tabs .item,
+body.swnr-theme-wwn .application.swnr nav.sheet-tabs .item {
+  color: #6b5233;
+  letter-spacing: 0.05em;
+}
+
+body.swnr-theme-wwn .application.swnr nav.tabs .item.active,
+body.swnr-theme-wwn .application.swnr nav.sheet-tabs .item.active {
+  color: #8a1c1c;
+  text-shadow: none;
+  border-bottom: 2px solid #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr nav.tabs .item:hover,
+body.swnr-theme-wwn .application.swnr nav.sheet-tabs .item:hover {
+  color: #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .items-header {
+  background: rgba(122, 82, 36, 0.1);
+  border: 1px solid #9c7a4b;
+}
+
+body.swnr-theme-wwn .application.swnr fieldset {
+  border: 1px solid #9c7a4b;
+  background: rgba(122, 82, 36, 0.1);
+}
+
+body.swnr-theme-wwn .application.swnr input,
+body.swnr-theme-wwn .application.swnr select,
+body.swnr-theme-wwn .application.swnr textarea {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2b1d0e;
+  background: rgba(255, 250, 235, 0.65);
+  border-color: #9c7a4b;
+}
+
+body.swnr-theme-wwn .application.swnr input:focus,
+body.swnr-theme-wwn .application.swnr select:focus,
+body.swnr-theme-wwn .application.swnr textarea:focus {
+  outline: 1px solid #8a1c1c;
+  box-shadow: 0 0 4px #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr input[readonly],
+body.swnr-theme-wwn .application.swnr input.readonly {
+  opacity: 0.85;
+  background: transparent;
+}
+
+body.swnr-theme-wwn .application.swnr a,
+body.swnr-theme-wwn .application.swnr .item-control,
+body.swnr-theme-wwn .application.swnr .item-controls a {
+  color: #6b5233;
+}
+
+body.swnr-theme-wwn .application.swnr a:hover,
+body.swnr-theme-wwn .application.swnr .item-control:hover,
+body.swnr-theme-wwn .application.swnr .item-controls a:hover {
+  color: #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .rollable:hover,
+body.swnr-theme-wwn .application.swnr .rollable:focus {
+  color: #8a1c1c;
+  text-shadow: 0 0 8px #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .profile-img {
+  border: 1px solid #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .sheet-header {
+  border-bottom: 3px double #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .items-header {
+  border-left: 3px solid #8a1c1c;
+}
+
+body.swnr-theme-wwn .application.swnr .profile-img {
+  box-shadow: 0 0 0 3px #efe2c2, 0 0 0 4px #9c7a4b;
+}
+
+body.swnr-theme-swn .application.swnr {
+  color-scheme: dark;
+  --background: #0b1424;
+  --color-text-primary: #d6ecff;
+  --color-text-secondary: #7fa3c4;
+  --color-text-emphatic: #45d0ff;
+  --color-border: rgba(69, 208, 255, 0.35);
+  --color-header-background: linear-gradient(90deg, #06101e 0%, #12305a 50%, #06101e 100%);
+  --input-background-color: rgba(4, 12, 24, 0.75);
+  --input-text-color: #d6ecff;
+  --input-border-color: rgba(69, 208, 255, 0.35);
+  --input-focus-outline-color: #45d0ff;
+  --button-background-color: rgba(70, 170, 255, 0.08);
+  --button-border-color: rgba(69, 208, 255, 0.35);
+  --button-text-color: #d6ecff;
+  --button-hover-background-color: #45d0ff;
+  --button-hover-text-color: #0b1424;
+  --color-form-label: #d6ecff;
+  --color-form-hint: #7fa3c4;
+  --color-text-dark-primary: #d6ecff;
+  --color-text-dark-secondary: #7fa3c4;
+  --color-text-light-primary: #d6ecff;
+  --color-text-light-6: #7fa3c4;
+  --color-border-dark: rgba(69, 208, 255, 0.35);
+  --color-border-dark-tertiary: rgba(69, 208, 255, 0.35);
+  --color-border-light-primary: rgba(69, 208, 255, 0.35);
+  --color-bg-option: rgba(4, 12, 24, 0.75);
+  --color-bg-btn: rgba(70, 170, 255, 0.08);
+  --swnr-c-dark: #d6ecff;
+  --swnr-c-faint: rgba(70, 170, 255, 0.08);
+  --swnr-c-beige: #7fa3c4;
+  --swnr-c-tan: #7fa3c4;
+  --swnr-c-groove: rgba(69, 208, 255, 0.35);
+  --border-color: rgba(69, 208, 255, 0.35);
+  --font-color: #d6ecff;
+  --second-font-color: #7fa3c4;
+  --active-font-color: #45d0ff;
+  --input-focus-color: #45d0ff;
+  --accent-color: #45d0ff;
+  --portrait-icon-color: #45d0ff;
+  color: #d6ecff;
+  background: linear-gradient(rgba(90, 200, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 200, 255, 0.05) 1px, transparent 1px), radial-gradient(ellipse at top, rgba(40, 90, 160, 0.35) 0%, transparent 70%), #0b1424;
+  border-color: rgba(69, 208, 255, 0.35);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+
+body.swnr-theme-swn .application.swnr .window-header {
+  background: linear-gradient(90deg, #06101e 0%, #12305a 50%, #06101e 100%);
+  color: #9fe6ff;
+  border-bottom: 1px solid #45d0ff;
+  font-family: "SWNR Orbitron", "Orbitron", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+body.swnr-theme-swn .application.swnr .window-content {
+  background: transparent;
+  color: #d6ecff;
+}
+
+body.swnr-theme-swn .application.swnr .sheet-header h1,
+body.swnr-theme-swn .application.swnr .sheet-header .charname input,
+body.swnr-theme-swn .application.swnr .sheet-header input[name=name],
+body.swnr-theme-swn .application.swnr h1, body.swnr-theme-swn .application.swnr h2, body.swnr-theme-swn .application.swnr h3, body.swnr-theme-swn .application.swnr h4, body.swnr-theme-swn .application.swnr legend,
+body.swnr-theme-swn .application.swnr nav.tabs .item,
+body.swnr-theme-swn .application.swnr nav.sheet-tabs .item,
+body.swnr-theme-swn .application.swnr .items-header,
+body.swnr-theme-swn .application.swnr .resource-label {
+  font-family: "SWNR Orbitron", "Orbitron", sans-serif;
+  color: #d6ecff;
+  text-shadow: 0 0 6px rgba(69, 208, 255, 0.45);
+}
+
+body.swnr-theme-swn .application.swnr nav.tabs,
+body.swnr-theme-swn .application.swnr nav.sheet-tabs {
+  border-color: #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr nav.tabs .item,
+body.swnr-theme-swn .application.swnr nav.sheet-tabs .item {
+  color: #7fa3c4;
+  letter-spacing: 0.05em;
+}
+
+body.swnr-theme-swn .application.swnr nav.tabs .item.active,
+body.swnr-theme-swn .application.swnr nav.sheet-tabs .item.active {
+  color: #45d0ff;
+  text-shadow: 0 0 6px rgba(69, 208, 255, 0.45);
+  border-bottom: 2px solid #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr nav.tabs .item:hover,
+body.swnr-theme-swn .application.swnr nav.sheet-tabs .item:hover {
+  color: #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr .items-header {
+  background: rgba(70, 170, 255, 0.08);
+  border: 1px solid rgba(69, 208, 255, 0.35);
+}
+
+body.swnr-theme-swn .application.swnr fieldset {
+  border: 1px solid rgba(69, 208, 255, 0.35);
+  background: rgba(70, 170, 255, 0.08);
+}
+
+body.swnr-theme-swn .application.swnr input,
+body.swnr-theme-swn .application.swnr select,
+body.swnr-theme-swn .application.swnr textarea {
+  font-family: "SWNR Share Tech Mono", monospace;
+  color: #d6ecff;
+  background: rgba(4, 12, 24, 0.75);
+  border-color: rgba(69, 208, 255, 0.35);
+}
+
+body.swnr-theme-swn .application.swnr input:focus,
+body.swnr-theme-swn .application.swnr select:focus,
+body.swnr-theme-swn .application.swnr textarea:focus {
+  outline: 1px solid #45d0ff;
+  box-shadow: 0 0 4px #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr input[readonly],
+body.swnr-theme-swn .application.swnr input.readonly {
+  opacity: 0.85;
+  background: transparent;
+}
+
+body.swnr-theme-swn .application.swnr a,
+body.swnr-theme-swn .application.swnr .item-control,
+body.swnr-theme-swn .application.swnr .item-controls a {
+  color: #7fa3c4;
+}
+
+body.swnr-theme-swn .application.swnr a:hover,
+body.swnr-theme-swn .application.swnr .item-control:hover,
+body.swnr-theme-swn .application.swnr .item-controls a:hover {
+  color: #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr .rollable:hover,
+body.swnr-theme-swn .application.swnr .rollable:focus {
+  color: #45d0ff;
+  text-shadow: 0 0 8px #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr .profile-img {
+  border: 1px solid #45d0ff;
+}
+
+body.swnr-theme-swn .application.swnr .sheet-header,
+body.swnr-theme-swn .application.swnr fieldset,
+body.swnr-theme-swn .application.swnr .items-header {
+  border-radius: 2px;
+  box-shadow: inset 0 0 10px rgba(69, 208, 255, 0.1);
+}
+
+body.swnr-theme-swn .application.swnr .items-header {
+  border-left: 3px solid #45d0ff;
+}
+
+body.swnr-theme-cwn .application.swnr {
+  color-scheme: dark;
+  --background: #0d0a14;
+  --color-text-primary: #f3e9ff;
+  --color-text-secondary: #a993c4;
+  --color-text-emphatic: #ff2bd6;
+  --color-border: rgba(0, 240, 255, 0.4);
+  --color-header-background: linear-gradient(90deg, #1a0526 0%, #2a0a3a 50%, #04232a 100%);
+  --input-background-color: rgba(10, 4, 20, 0.8);
+  --input-text-color: #f3e9ff;
+  --input-border-color: rgba(0, 240, 255, 0.4);
+  --input-focus-outline-color: #ff2bd6;
+  --button-background-color: rgba(255, 0, 170, 0.07);
+  --button-border-color: rgba(0, 240, 255, 0.4);
+  --button-text-color: #f3e9ff;
+  --button-hover-background-color: #ff2bd6;
+  --button-hover-text-color: #0d0a14;
+  --color-form-label: #f3e9ff;
+  --color-form-hint: #a993c4;
+  --color-text-dark-primary: #f3e9ff;
+  --color-text-dark-secondary: #a993c4;
+  --color-text-light-primary: #f3e9ff;
+  --color-text-light-6: #a993c4;
+  --color-border-dark: rgba(0, 240, 255, 0.4);
+  --color-border-dark-tertiary: rgba(0, 240, 255, 0.4);
+  --color-border-light-primary: rgba(0, 240, 255, 0.4);
+  --color-bg-option: rgba(10, 4, 20, 0.8);
+  --color-bg-btn: rgba(255, 0, 170, 0.07);
+  --swnr-c-dark: #f3e9ff;
+  --swnr-c-faint: rgba(255, 0, 170, 0.07);
+  --swnr-c-beige: #a993c4;
+  --swnr-c-tan: #a993c4;
+  --swnr-c-groove: rgba(0, 240, 255, 0.4);
+  --border-color: rgba(0, 240, 255, 0.4);
+  --font-color: #f3e9ff;
+  --second-font-color: #a993c4;
+  --active-font-color: #ff2bd6;
+  --input-focus-color: #ff2bd6;
+  --accent-color: #ff2bd6;
+  --portrait-icon-color: #ff2bd6;
+  color: #f3e9ff;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px), radial-gradient(ellipse at bottom left, rgba(255, 0, 170, 0.18) 0%, transparent 60%), radial-gradient(ellipse at top right, rgba(0, 240, 255, 0.14) 0%, transparent 55%), #0d0a14;
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+body.swnr-theme-cwn .application.swnr .window-header {
+  background: linear-gradient(90deg, #1a0526 0%, #2a0a3a 50%, #04232a 100%);
+  color: #00f0ff;
+  border-bottom: 1px solid #ff2bd6;
+  font-family: "SWNR Rajdhani", "Rajdhani", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+body.swnr-theme-cwn .application.swnr .window-content {
+  background: transparent;
+  color: #f3e9ff;
+}
+
+body.swnr-theme-cwn .application.swnr .sheet-header h1,
+body.swnr-theme-cwn .application.swnr .sheet-header .charname input,
+body.swnr-theme-cwn .application.swnr .sheet-header input[name=name],
+body.swnr-theme-cwn .application.swnr h1, body.swnr-theme-cwn .application.swnr h2, body.swnr-theme-cwn .application.swnr h3, body.swnr-theme-cwn .application.swnr h4, body.swnr-theme-cwn .application.swnr legend,
+body.swnr-theme-cwn .application.swnr nav.tabs .item,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs .item,
+body.swnr-theme-cwn .application.swnr .items-header,
+body.swnr-theme-cwn .application.swnr .resource-label {
+  font-family: "SWNR Rajdhani", "Rajdhani", sans-serif;
+  color: #f3e9ff;
+  text-shadow: 0 0 6px rgba(255, 43, 214, 0.75), 0 0 12px rgba(255, 43, 214, 0.35);
+}
+
+body.swnr-theme-cwn .application.swnr nav.tabs,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs {
+  border-color: #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr nav.tabs .item,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs .item {
+  color: #a993c4;
+  letter-spacing: 0.05em;
+}
+
+body.swnr-theme-cwn .application.swnr nav.tabs .item.active,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs .item.active {
+  color: #ff2bd6;
+  text-shadow: 0 0 6px rgba(255, 43, 214, 0.75), 0 0 12px rgba(255, 43, 214, 0.35);
+  border-bottom: 2px solid #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr nav.tabs .item:hover,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs .item:hover {
+  color: #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr .items-header {
+  background: rgba(255, 0, 170, 0.07);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+body.swnr-theme-cwn .application.swnr fieldset {
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: rgba(255, 0, 170, 0.07);
+}
+
+body.swnr-theme-cwn .application.swnr input,
+body.swnr-theme-cwn .application.swnr select,
+body.swnr-theme-cwn .application.swnr textarea {
+  font-family: "SWNR Share Tech Mono", monospace;
+  color: #f3e9ff;
+  background: rgba(10, 4, 20, 0.8);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+body.swnr-theme-cwn .application.swnr input:focus,
+body.swnr-theme-cwn .application.swnr select:focus,
+body.swnr-theme-cwn .application.swnr textarea:focus {
+  outline: 1px solid #ff2bd6;
+  box-shadow: 0 0 4px #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr input[readonly],
+body.swnr-theme-cwn .application.swnr input.readonly {
+  opacity: 0.85;
+  background: transparent;
+}
+
+body.swnr-theme-cwn .application.swnr a,
+body.swnr-theme-cwn .application.swnr .item-control,
+body.swnr-theme-cwn .application.swnr .item-controls a {
+  color: #a993c4;
+}
+
+body.swnr-theme-cwn .application.swnr a:hover,
+body.swnr-theme-cwn .application.swnr .item-control:hover,
+body.swnr-theme-cwn .application.swnr .item-controls a:hover {
+  color: #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr .rollable:hover,
+body.swnr-theme-cwn .application.swnr .rollable:focus {
+  color: #ff2bd6;
+  text-shadow: 0 0 8px #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr .profile-img {
+  border: 1px solid #ff2bd6;
+}
+
+body.swnr-theme-cwn .application.swnr .sheet-header h1,
+body.swnr-theme-cwn .application.swnr .sheet-header input[name=name] {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+body.swnr-theme-cwn .application.swnr .items-header {
+  border-left: 3px solid #00f0ff;
+  text-transform: uppercase;
+}
+
+body.swnr-theme-cwn .application.swnr nav.tabs .item.active,
+body.swnr-theme-cwn .application.swnr nav.sheet-tabs .item.active {
+  border-bottom-color: #00f0ff;
+}
+
+body.swnr-theme-awn .application.swnr {
+  color-scheme: dark;
+  --background: #23201a;
+  --color-text-primary: #e8dcc2;
+  --color-text-secondary: #a8987a;
+  --color-text-emphatic: #d86a1e;
+  --color-border: #6b5a3e;
+  --color-header-background: repeating-linear-gradient(45deg, #2b2a1c 0px, #2b2a1c 10px, #33311f 10px, #33311f 20px);
+  --input-background-color: rgba(15, 13, 10, 0.7);
+  --input-text-color: #e8dcc2;
+  --input-border-color: #6b5a3e;
+  --input-focus-outline-color: #d86a1e;
+  --button-background-color: rgba(196, 98, 34, 0.1);
+  --button-border-color: #6b5a3e;
+  --button-text-color: #e8dcc2;
+  --button-hover-background-color: #d86a1e;
+  --button-hover-text-color: #23201a;
+  --color-form-label: #e8dcc2;
+  --color-form-hint: #a8987a;
+  --color-text-dark-primary: #e8dcc2;
+  --color-text-dark-secondary: #a8987a;
+  --color-text-light-primary: #e8dcc2;
+  --color-text-light-6: #a8987a;
+  --color-border-dark: #6b5a3e;
+  --color-border-dark-tertiary: #6b5a3e;
+  --color-border-light-primary: #6b5a3e;
+  --color-bg-option: rgba(15, 13, 10, 0.7);
+  --color-bg-btn: rgba(196, 98, 34, 0.1);
+  --swnr-c-dark: #e8dcc2;
+  --swnr-c-faint: rgba(196, 98, 34, 0.1);
+  --swnr-c-beige: #a8987a;
+  --swnr-c-tan: #a8987a;
+  --swnr-c-groove: #6b5a3e;
+  --border-color: #6b5a3e;
+  --font-color: #e8dcc2;
+  --second-font-color: #a8987a;
+  --active-font-color: #d86a1e;
+  --input-focus-color: #d86a1e;
+  --accent-color: #d86a1e;
+  --portrait-icon-color: #d86a1e;
+  color: #e8dcc2;
+  background: radial-gradient(circle at 15% 20%, rgba(150, 70, 20, 0.22) 0%, transparent 35%), radial-gradient(circle at 85% 75%, rgba(110, 50, 15, 0.2) 0%, transparent 40%), linear-gradient(180deg, rgba(70, 72, 40, 0.3) 0%, rgba(20, 18, 14, 0.4) 100%), #23201a;
+  border-color: #6b5a3e;
+}
+
+body.swnr-theme-awn .application.swnr .window-header {
+  background: repeating-linear-gradient(45deg, #2b2a1c 0px, #2b2a1c 10px, #33311f 10px, #33311f 20px);
+  color: #e0b55a;
+  border-bottom: 1px solid #d86a1e;
+  font-family: "SWNR Black Ops One", "Black Ops One", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+body.swnr-theme-awn .application.swnr .window-content {
+  background: transparent;
+  color: #e8dcc2;
+}
+
+body.swnr-theme-awn .application.swnr .sheet-header h1,
+body.swnr-theme-awn .application.swnr .sheet-header .charname input,
+body.swnr-theme-awn .application.swnr .sheet-header input[name=name],
+body.swnr-theme-awn .application.swnr h1, body.swnr-theme-awn .application.swnr h2, body.swnr-theme-awn .application.swnr h3, body.swnr-theme-awn .application.swnr h4, body.swnr-theme-awn .application.swnr legend,
+body.swnr-theme-awn .application.swnr nav.tabs .item,
+body.swnr-theme-awn .application.swnr nav.sheet-tabs .item,
+body.swnr-theme-awn .application.swnr .items-header,
+body.swnr-theme-awn .application.swnr .resource-label {
+  font-family: "SWNR Black Ops One", "Black Ops One", sans-serif;
+  color: #e8dcc2;
+  text-shadow: none;
+}
+
+body.swnr-theme-awn .application.swnr nav.tabs,
+body.swnr-theme-awn .application.swnr nav.sheet-tabs {
+  border-color: #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr nav.tabs .item,
+body.swnr-theme-awn .application.swnr nav.sheet-tabs .item {
+  color: #a8987a;
+  letter-spacing: 0.05em;
+}
+
+body.swnr-theme-awn .application.swnr nav.tabs .item.active,
+body.swnr-theme-awn .application.swnr nav.sheet-tabs .item.active {
+  color: #d86a1e;
+  text-shadow: none;
+  border-bottom: 2px solid #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr nav.tabs .item:hover,
+body.swnr-theme-awn .application.swnr nav.sheet-tabs .item:hover {
+  color: #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr .items-header {
+  background: rgba(196, 98, 34, 0.1);
+  border: 1px solid #6b5a3e;
+}
+
+body.swnr-theme-awn .application.swnr fieldset {
+  border: 1px solid #6b5a3e;
+  background: rgba(196, 98, 34, 0.1);
+}
+
+body.swnr-theme-awn .application.swnr input,
+body.swnr-theme-awn .application.swnr select,
+body.swnr-theme-awn .application.swnr textarea {
+  font-family: "SWNR Special Elite", "Courier New", monospace;
+  color: #e8dcc2;
+  background: rgba(15, 13, 10, 0.7);
+  border-color: #6b5a3e;
+}
+
+body.swnr-theme-awn .application.swnr input:focus,
+body.swnr-theme-awn .application.swnr select:focus,
+body.swnr-theme-awn .application.swnr textarea:focus {
+  outline: 1px solid #d86a1e;
+  box-shadow: 0 0 4px #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr input[readonly],
+body.swnr-theme-awn .application.swnr input.readonly {
+  opacity: 0.85;
+  background: transparent;
+}
+
+body.swnr-theme-awn .application.swnr a,
+body.swnr-theme-awn .application.swnr .item-control,
+body.swnr-theme-awn .application.swnr .item-controls a {
+  color: #a8987a;
+}
+
+body.swnr-theme-awn .application.swnr a:hover,
+body.swnr-theme-awn .application.swnr .item-control:hover,
+body.swnr-theme-awn .application.swnr .item-controls a:hover {
+  color: #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr .rollable:hover,
+body.swnr-theme-awn .application.swnr .rollable:focus {
+  color: #d86a1e;
+  text-shadow: 0 0 8px #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr .profile-img {
+  border: 1px solid #d86a1e;
+}
+
+body.swnr-theme-awn .application.swnr .sheet-header {
+  border-bottom: 2px dashed #6b5a3e;
+}
+
+body.swnr-theme-awn .application.swnr .items-header {
+  border-left: 4px solid #d86a1e;
+  letter-spacing: 0.06em;
+}
+
+body.swnr-theme-awn .application.swnr label,
+body.swnr-theme-awn .application.swnr .stat-bonus {
+  font-family: "SWNR Special Elite", "Courier New", monospace;
+}
+
 /* Styles limited to swnr sheets */
 .swnr {
   /* Consumption UI Styling */

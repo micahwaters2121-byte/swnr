@@ -12,6 +12,9 @@
 
 @include meta.load-css('components/chat');
 
+/* Per-game sheet themes (body.swnr-theme-<game>) */
+@include meta.load-css('themes/game-themes');
+
 /* Styles limited to swnr sheets */
 .swnr {
   @include meta.load-css('components/forms');
