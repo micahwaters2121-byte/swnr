@@ -12,6 +12,7 @@ import { SWNFactionSheet } from './sheets/faction-sheet.mjs';
 import { SWN } from './helpers/config.mjs';
 import { registerSettings, addLanguagePreset } from './helpers/register-settings.mjs';
 import * as gameMode from './helpers/game-mode.mjs';
+import { CharacterCreator, registerCharacterCreator } from './apps/character-creator.mjs';
 import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
 import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
@@ -39,6 +40,7 @@ globalThis.swnr = {
   applications: {
     SWNActorSheet,
     SWNItemSheet,
+    CharacterCreator,
   },
   utils: {
     rollItemMacro,
@@ -63,6 +65,7 @@ Hooks.once('init', function () {
 
   gameMode.registerGameModeSetting();
   gameMode.registerSheetThemeSetting();
+  registerCharacterCreator();
   registerSettings();
 
   /**

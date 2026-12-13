@@ -1210,6 +1210,92 @@
           "text": "This is a catch-all skill for professions not represented by other skills. Roll it to work at a particular profession, art, or trade"
         }
       },
+      "wwn": {
+        "administer": {
+          "name": "Administer",
+          "text": "Run an organization, handle records and bureaucracy, and know how institutions work."
+        },
+        "connect": {
+          "name": "Connect",
+          "text": "Find or know useful people, call in favors, and know where to get things."
+        },
+        "convince": {
+          "name": "Convince",
+          "text": "Persuade, deceive or negotiate with others through argument or charm."
+        },
+        "craft": {
+          "name": "Craft",
+          "text": "Make or repair goods, weapons, buildings and other works of skill."
+        },
+        "exert": {
+          "name": "Exert",
+          "text": "Run, climb, swim, lift and endure through trained physical effort."
+        },
+        "heal": {
+          "name": "Heal",
+          "text": "Treat wounds, illness and poison, and judge someone's health."
+        },
+        "know": {
+          "name": "Know",
+          "text": "Recall history, geography, natural lore and other learning."
+        },
+        "lead": {
+          "name": "Lead",
+          "text": "Command, inspire and keep others in line under pressure."
+        },
+        "magic": {
+          "name": "Magic",
+          "text": "Cast and understand spells and arcane matters. Usually restricted to Mages."
+        },
+        "notice": {
+          "name": "Notice",
+          "text": "Spot hidden things, ambushes and small details."
+        },
+        "perform": {
+          "name": "Perform",
+          "text": "Sing, act, dance, orate or otherwise perform for an audience."
+        },
+        "pray": {
+          "name": "Pray",
+          "text": "Know the gods, rites and taboos of faiths, and lead worship."
+        },
+        "punch": {
+          "name": "Punch",
+          "text": "Fight unarmed."
+        },
+        "ride": {
+          "name": "Ride",
+          "text": "Ride and handle mounts, and drive animal-drawn vehicles."
+        },
+        "sail": {
+          "name": "Sail",
+          "text": "Crew and navigate boats and ships."
+        },
+        "shoot": {
+          "name": "Shoot",
+          "text": "Use bows, crossbows, slings and thrown weapons."
+        },
+        "sneak": {
+          "name": "Sneak",
+          "text": "Move quietly, hide, pick locks and pockets, and get past security."
+        },
+        "stab": {
+          "name": "Stab",
+          "text": "Fight with melee weapons."
+        },
+        "survive": {
+          "name": "Survive",
+          "text": "Find food, water and shelter, track, and cope with the wild."
+        },
+        "trade": {
+          "name": "Trade",
+          "text": "Buy, sell and appraise goods, and know markets."
+        },
+        "work": {
+          "name": "Work",
+          "text": "Any useful trade or occupation not covered by another skill."
+        }
+      },
       "cwn": {
         "administer": {
           "name": "Administer",
@@ -1516,6 +1602,7 @@
         "classic": "Classic",
         "revised": "Revised",
         "cwn": "CWN",
+        "wwn": "WWN",
         "psionic": "Psionic"
       }
     },
@@ -2326,6 +2413,63 @@
       "debts": "Debts",
       "balance": "Balance",
       "owed": "Owed"
+    },
+    "creator": {
+      "title": "Character Creator",
+      "open": "Open the Character Creator",
+      "intro": "Work through each step in order. Each step saves to the character as you go, and you can close this window and come back from the hammer button on the sheet.",
+      "name": "Name and Game",
+      "gameHint": "Which game's skills, classes and foci to use. Defaults to the world's Game setting.",
+      "attributes": "Attributes",
+      "attributesHint": "Roll 3d6 for each attribute in order (you may then set one to 14), or assign the array 14, 12, 11, 10, 9, 7.",
+      "rollAttributes": "Roll 3d6 in Order",
+      "useArray": "Use the Array",
+      "arrayHint": "Give each attribute one of 14, 12, 11, 10, 9 and 7, using each number once.",
+      "applyArray": "Assign Array",
+      "arrayInvalid": "Use each of 14, 12, 11, 10, 9 and 7 exactly once.",
+      "fourteenHint": "Optional: replace one rolled attribute with a 14.",
+      "setFourteen": "Set to 14",
+      "pickAttribute": "Pick an attribute first.",
+      "background": "Background and Skills",
+      "backgroundPlaceholder": "Background (e.g. Soldier, Scholar, Thief)",
+      "skillsHint": "Take your background's free skill, two skills from its Learning table (or its Quick Skills), and one more skill of your choice. Picking a skill twice raises it to level-1.",
+      "freeSkill": "Background free skill",
+      "backgroundSkill": "Background skill",
+      "bonusSkill": "Bonus skill (any)",
+      "applySkills": "Take Skills",
+      "pickAllSkills": "Pick all four skills first.",
+      "skillsDone": "Skills added. Check the Skills tab for the results.",
+      "skillMissing": "{skill} is not on this character's skill list; add it on the sheet.",
+      "skillMaxed": "{skill} was already level-1; pick another skill on the sheet instead.",
+      "anyCombat": "Any Combat",
+      "anyCombatNote": "Raise one combat skill of your choice on the sheet for each Any Combat pick.",
+      "afterAttributes": "Do attributes first.",
+      "class": "Class",
+      "classHint": "Pick a class, or Adventurer to combine two partial classes.",
+      "adventurer": "Adventurer",
+      "partial": "Partial class",
+      "edges": "Edges",
+      "edgesHint": "Pick two Edges.",
+      "edge": "Edge",
+      "edgesDone": "Edges added.",
+      "applyClass": "Take Class",
+      "pickClass": "Make every pick in this step first.",
+      "noDouble": "That partial class can't be taken twice.",
+      "noClassData": "No classes or Edges were found in this game's item compendium. Build the compendiums (npm run pack-compendium) and reopen this window.",
+      "foci": "Foci",
+      "fociHint": "Pick your free focus, plus the bonus focus your class gives (Warrior: a combat focus; Expert: a non-combat focus). Picking the same focus twice takes it at level 2.",
+      "focus": "Focus",
+      "applyFoci": "Take Foci",
+      "pickFoci": "Pick every focus first.",
+      "afterClass": "Do the class step first.",
+      "hp": "Hit Points",
+      "rollHp": "Roll Hit Points",
+      "hpTotal": "maximum hit points",
+      "attackBonus": "Attack bonus",
+      "finish": "Finish",
+      "finishHint": "You can finish early; anything left can be filled in on the sheet.",
+      "finishReady": "All set. Add starting gear on the Gear tab.",
+      "alreadyDone": "That step is already done. A GM can shift-click to redo it."
     },
     "featureTypes": {
       "focus": "Focus",

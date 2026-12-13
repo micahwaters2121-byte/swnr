@@ -12,6 +12,11 @@
 
 @include meta.load-css('components/chat');
 
+/* Character Creator window padding */
+.swnr.swnr-creator .window-content {
+  padding: 8px 12px;
+}
+
 /* Per-game sheet themes (body.swnr-theme-<game>) */
 @include meta.load-css('themes/game-themes');
 
@@ -23,6 +28,7 @@
   @include meta.load-css('components/effects');
   @include meta.load-css("components/buttons");
   @include meta.load-css('components/consumption');
+  @include meta.load-css('components/creator');
 
   /* Container drag and drop styling */
   .drop-target {

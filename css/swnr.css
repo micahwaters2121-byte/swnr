@@ -740,6 +740,11 @@
   font-size: 0.9em;
 }
 
+/* Character Creator window padding */
+.swnr.swnr-creator .window-content {
+  padding: 8px 12px;
+}
+
 /* Per-game sheet themes (body.swnr-theme-<game>) */
 @font-face {
   font-family: "SWNR Cinzel";
@@ -2582,6 +2587,101 @@ body.swnr-theme-awn .application.swnr .stat-bonus {
   background: var(--color-bg-dark);
   border-color: var(--color-border-dark);
   color: var(--color-text-light-secondary);
+}
+.swnr .creator {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.swnr .creator .hint {
+  font-size: 0.85em;
+  opacity: 0.8;
+  margin: 2px 0;
+}
+.swnr .creator .hint.center {
+  text-align: center;
+}
+.swnr .creator .step {
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
+  border-radius: 3px;
+  padding: 6px 10px;
+}
+.swnr .creator .step.done {
+  border-left-color: var(--accent-color, #3a7d44);
+}
+.swnr .creator .step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  border: none;
+  font-size: 1.1em;
+}
+.swnr .creator .step .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 0.8em;
+}
+.swnr .creator .line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.swnr .creator .line input.name,
+.swnr .creator .line input[name=background] {
+  flex: 1;
+}
+.swnr .creator .line.center-line {
+  justify-content: center;
+}
+.swnr .creator .scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.swnr .creator .array-grid,
+.swnr .creator .pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 6px 10px;
+  margin: 4px 0;
+}
+.swnr .creator .array-grid label,
+.swnr .creator .pick-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85em;
+}
+.swnr .creator .button-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.swnr .creator .button-link.primary {
+  border-color: var(--accent-color, #3a7d44);
+  font-weight: bold;
+}
+.swnr .creator .button-link.faded {
+  opacity: 0.45;
+  cursor: default;
+}
+.swnr .creator .button-link:hover:not(.faded) {
+  box-shadow: 0 0 4px var(--accent-color, #3a7d44);
+}
+.swnr .creator-button {
+  white-space: nowrap;
 }
 .swnr .drop-target {
   background-color: rgba(var(--accent-color), 0.3);

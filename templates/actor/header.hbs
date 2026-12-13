@@ -91,6 +91,11 @@
           value='{{actor.name}}'
           placeholder='Name'
         />
+        {{#if creatorPending}}
+        <a class="resource-content creator-button" data-action="openCreator" style="flex: 0 1;" data-tooltip="{{localize 'swnr.creator.open'}}">
+          <i class="fas fa-hammer"></i>
+        </a>
+        {{/if}}
         {{#if (eq actor.type 'character')}}
         <a class="resource-content" data-action="toggleLock" style="flex: 0 1;">
           <div class="lock-toggle"><i class="fas fa-unlock"></i></div>

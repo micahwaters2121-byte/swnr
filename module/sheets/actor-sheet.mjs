@@ -2,6 +2,7 @@ import { prepareActiveEffectCategories } from '../helpers/effects.mjs';
 import { getGameSettings } from '../helpers/register-settings.mjs';
 import { headerFieldWidget, groupFieldWidget } from '../helpers/handlebar.mjs';
 import { initSkills, initCompendSkills, calcMod, chatMode } from '../helpers/utils.mjs';
+import { CharacterCreator, creatorPending } from '../apps/character-creator.mjs';
 import { SWNBaseSheet } from './base-sheet.mjs';
 
 
@@ -67,6 +68,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       toggleLanguageAdd: this._onToggleLanguageAdd,
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
+      openCreator: this._onOpenCreator,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -209,6 +211,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       expandedDescriptions: SWNActorSheet.#expandedDescriptions,
       expandedPoolTempModifiers: SWNActorSheet.#expandedPoolTempModifiers,
       collapsedSections: SWNActorSheet.#collapsedSections,
+      creatorPending: this.document.isOwner && creatorPending(this.actor),
 
     };
 
@@ -968,6 +971,14 @@ export class SWNActorSheet extends SWNBaseSheet {
     if (toggleElement) {
       toggleElement.innerHTML = isCollapsed ? "▲" : "▼";
     }
+  }
+
+  /**
+   * Open the Character Creator for this character.
+   */
+  static async _onOpenCreator(event) {
+    event.preventDefault();
+    CharacterCreator.open(this.actor);
   }
 
   /**
