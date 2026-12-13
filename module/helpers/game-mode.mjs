@@ -11,7 +11,7 @@
  * through getGameMode() rather than the setting directly.
  */
 
-import { addLanguagePreset, applyCurrencyPreset } from "./register-settings.mjs";
+import { addLanguagePreset, applyCurrencyPreset, getLanguagePresetList } from "./register-settings.mjs";
 
 /** Setting key. */
 export const GAME_MODE_SETTING = "gameMode";
@@ -157,11 +157,65 @@ export async function applyGameModePreset(mode) {
 async function onGameModeChange(mode) {
   applyGameModeBodyClass();
   if (mode !== "custom" && game.users?.activeGM?.isSelf) {
+    // Let the Settings window finish saving its own fields first, so its
+    // values can't land after (and over) the preset.
+    await new Promise(resolve => setTimeout(resolve, 500));
     await applyGameModePreset(mode);
     const label = game.i18n.localize(`swnr.settings.gameModes.${mode}`);
     ui.notifications?.info(game.i18n.format("swnr.settings.gameModeApplied", { game: label }));
   }
   // Other clients wait a moment so the GM's preset writes land before they reload.
   const isWriter = game.users?.activeGM?.isSelf;
-  setTimeout(() => foundry.utils.debouncedReload(), isWriter ? 0 : 2000);
+  setTimeout(() => foundry.utils.debouncedReload(), isWriter ? 0 : 2500);
 }
+
+/**
+ * Mirror a game's preset into an open Settings form.
+ *
+ * The Settings window saves every field when the GM presses Save, so without
+ * this the old toggle values in the form are written back over the preset.
+ * Updating the inputs as soon as the Game dropdown changes means the saved form
+ * already matches the preset, and the GM can see what will change.
+ * @param {HTMLElement} root - The settings form (or an ancestor of it)
+ * @param {string} mode
+ */
+export function syncSettingsFormToPreset(root, mode) {
+  const preset = GAME_MODE_PRESETS[mode];
+  if (!preset) {
+    return;
+  }
+  for (const [key, value] of Object.entries(preset.toggles)) {
+    const input = root.querySelector(`[name="swnr.${key}"]`);
+    if (!input) {
+      continue;
+    }
+    if (typeof value === "boolean" && "checked" in input) {
+      input.checked = value;
+    } else {
+      input.value = value;
+    }
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  if (preset.languages) {
+    const selector = root.querySelector('[name="swnr.languagePresetSelector"]');
+    if (selector) {
+      selector.value = preset.languages;
+    }
+    const langInput = root.querySelector('[name="swnr.availableLanguages"]');
+    if (langInput) {
+      const current = (langInput.value || "").split(",").map(l => l.trim()).filter(l => l);
+      const merged = [...current, ...getLanguagePresetList(preset.languages).filter(l => !current.includes(l))];
+      langInput.value = merged.join(", ");
+    }
+  }
+}
+
+Hooks.on("renderSettingsConfig", (app, html) => {
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  const select = root?.querySelector(`[name="swnr.${GAME_MODE_SETTING}"]`);
+  if (!select || select.dataset.swnrGameModeBound) {
+    return;
+  }
+  select.dataset.swnrGameModeBound = "1";
+  select.addEventListener("change", () => syncSettingsFormToPreset(root, select.value));
+});
