@@ -162,7 +162,13 @@
 
 
       {{#if (eq actor.type 'character')}} <!-- AB  | Soak -->
+        {{#if system.abAutomated}}
+        <div class="ab-automated" data-tooltip="{{localize 'swnr.progression.abAutomatedHint'}}">
+          {{formGroup systemFields.ab value=system.ab localize=true widget=headerWidget readonly=0}}
+        </div>
+        {{else}}
         {{formGroup systemFields.ab value=system.ab localize=true widget=headerWidget}}
+        {{/if}}
       {{else}}
         {{#if (eq gameSettings.useCWNArmor true)}}
         <div class="resource flex-group-center"><!-- AC -->

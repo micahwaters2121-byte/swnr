@@ -1,5 +1,22 @@
 {{! Attributes Tab }}
 <section class='tab attributes sheet-body {{tab.cssClass}}' data-group='primary' data-tab='attributes'>
+
+  {{! Class progression: attack bonus and HP per level }}
+  <fieldset class="class-progression">
+    <legend>{{localize 'swnr.progression.legend'}}</legend>
+    <p class="help-text">{{localize 'swnr.progression.help'}}</p>
+    <div class='grid grid-3col'>
+      {{formGroup systemFields.progression.fields.attack value=system.progression.attack localize=true}}
+      {{formGroup systemFields.progression.fields.hpPerLevel value=system.progression.hpPerLevel localize=true}}
+      {{formGroup systemFields.progression.fields.partial value=system.progression.partial localize=true}}
+    </div>
+    {{#if system.progression.partial}}
+    <div class='grid grid-2col'>
+      {{formGroup systemFields.progression.fields.doubledAttack value=system.progression.doubledAttack localize=true}}
+      {{formGroup systemFields.progression.fields.doubledHpPerLevel value=system.progression.doubledHpPerLevel localize=true}}
+    </div>
+    {{/if}}
+  </fieldset>
   
   {{! Pool Configuration }}
   <fieldset>

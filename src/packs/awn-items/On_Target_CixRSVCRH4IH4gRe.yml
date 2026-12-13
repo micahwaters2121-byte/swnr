@@ -55,6 +55,12 @@ system:
   level: 0
   type: edge
   poolsGranted: []
+  progression:
+    attack: full
+    hpPerLevel: 0
+    partial: false
+    doubledAttack: none
+    doubledHpPerLevel: 0
 effects: []
 sort: 0
 ownership:

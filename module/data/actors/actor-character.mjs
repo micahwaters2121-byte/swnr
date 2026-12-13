@@ -1,6 +1,7 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
 import { calcMod, applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
+import { getGameMode } from '../../helpers/game-mode.mjs';
 export default class SWNCharacter extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
@@ -114,6 +115,8 @@ export default class SWNCharacter extends SWNActorBase {
       this.stats[key].label =
         game.i18n.localize(CONFIG.SWN.stats[key]) ?? key;
     }
+    this._prepareClassProgression();
+
     //Cyberware
     const cyberware = this.parent.items.filter((i) => i.type === "cyberware");       
     
@@ -330,6 +333,57 @@ export default class SWNCharacter extends SWNActorBase {
     this.locations.extra = this.tweak.extraLabel;
   }
 
+  /**
+   * Work out attack bonus and bonus hit points per level from the character's
+   * classes, partial classes and Edges (features with a progression set).
+   *
+   * - Attack bonus is the best progression among them at the current level.
+   * - Extra HP per level is the sum of their bonuses (e.g. Warrior +2, Mage -1).
+   * - If every class is a partial class with a "doubled" progression set
+   *   (WWN double Partial Mage), the doubled values are used instead.
+   * - In Cities and Ashes worlds, which have no classes, characters get the
+   *   normal half-level progression even without an Edge.
+   *
+   * When nothing applies, the stored attack bonus is left as typed on the sheet.
+   */
+  _prepareClassProgression() {
+    const level = Math.max(1, Number(this.level?.value) || 1);
+    const sources = this.parent.items.filter((i) => i.type === "feature" && i.system.progression);
+    const classes = sources.filter((i) => i.system.type === "class");
+
+    let attackKeys = [];
+    let hpPerLevel = 0;
+    const doubled = classes.length >= 2 &&
+      classes.every((c) => c.system.progression.partial && c.system.progression.doubledAttack !== "none");
+    if (doubled) {
+      attackKeys = [classes[0].system.progression.doubledAttack];
+      hpPerLevel = classes[0].system.progression.doubledHpPerLevel;
+      // Edges or other non-class sources still stack on top.
+      for (const s of sources.filter((i) => i.system.type !== "class")) {
+        attackKeys.push(s.system.progression.attack);
+        hpPerLevel += s.system.progression.hpPerLevel;
+      }
+    } else {
+      for (const s of sources) {
+        attackKeys.push(s.system.progression.attack);
+        hpPerLevel += s.system.progression.hpPerLevel;
+      }
+    }
+    attackKeys = attackKeys.filter((k) => k && k !== "none" && CONFIG.SWN.attackProgressionFormulas[k]);
+
+    const classless = ["cwn", "awn"].includes(getGameMode());
+    if (!attackKeys.length && classless) {
+      attackKeys = ["half"];
+    }
+
+    this.hpPerLevelBonus = hpPerLevel;
+    this.classNames = classes.map((c) => c.name);
+    this.abAutomated = attackKeys.length > 0;
+    if (this.abAutomated) {
+      this.ab = Math.max(...attackKeys.map((k) => CONFIG.SWN.attackProgressionFormulas[k](level)));
+    }
+  }
+
   getRollData() {
     const data = {};
 
@@ -430,7 +484,9 @@ export default class SWNCharacter extends SWNActorBase {
     const hd = this.hitDie;
 
     const constBonus = this.stats.con.mod;
-    const perLevel = `max(${hd} + ${constBonus}, 1)`;
+    // Class bonus HP per level: Warrior/Partial Warrior/Hard to Kill +2, WWN Mage -1.
+    const classBonus = this.hpPerLevelBonus ?? 0;
+    const perLevel = `max(${hd} + ${constBonus}${classBonus ? ` + ${classBonus}` : ""}, 1)`;
 
     const _rollHP = async () => {
       const hitArray = Array(currentLevel).fill(perLevel);

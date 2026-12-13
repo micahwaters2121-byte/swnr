@@ -60,6 +60,21 @@ export default class SWNFeature extends SWNItemBase {
       })
     }), { initial: [] });
 
+    /**
+     * Class progression. A class, partial class or Edge can set the
+     * character's attack bonus progression and extra hit points per level.
+     * See SWNCharacter#_prepareClassProgression for how they combine.
+     */
+    schema.progression = new fields.SchemaField({
+      attack: SWNShared.stringChoices("none", CONFIG.SWN.attackProgressions),
+      hpPerLevel: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+      partial: new fields.BooleanField({ initial: false }),
+      // Used instead when every class on the character is a partial class
+      // with these set (WWN: two Partial Mage traditions use the full Mage chart).
+      doubledAttack: SWNShared.stringChoices("none", CONFIG.SWN.attackProgressions),
+      doubledHpPerLevel: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    });
+
     return schema;
   }
 }

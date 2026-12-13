@@ -368,7 +368,32 @@ SWN.pool = {
 SWN.featureTypes = {
   focus: 'swnr.featureTypes.focus',
   edge: 'swnr.featureTypes.edge',
-  feature: 'swnr.featureTypes.feature'
+  feature: 'swnr.featureTypes.feature',
+  class: 'swnr.featureTypes.class'
+};
+
+/**
+ * Attack bonus progressions a class, partial class or Edge can grant.
+ * Each maps character level to base attack bonus. The character uses the
+ * best progression among everything it has.
+ *  - half: Expert, Psychic, Partial Expert/Psychic/Mage, and the CWN/AWN default
+ *  - full: Warrior, and the CWN/AWN On Target Edge
+ *  - mage: WWN Mage (and a double Partial Mage)
+ *  - partialWarrior: SWN and WWN Partial Warrior (+1 at level 1, +1 more at level 5)
+ */
+SWN.attackProgressions = {
+  none: 'swnr.progression.attack.none',
+  half: 'swnr.progression.attack.half',
+  full: 'swnr.progression.attack.full',
+  mage: 'swnr.progression.attack.mage',
+  partialWarrior: 'swnr.progression.attack.partialWarrior'
+};
+
+SWN.attackProgressionFormulas = {
+  half: (lvl) => Math.floor(lvl / 2),
+  full: (lvl) => lvl,
+  mage: (lvl) => Math.floor(lvl / 5),
+  partialWarrior: (lvl) => Math.floor(lvl / 2) + (lvl >= 5 ? 2 : 1)
 };
 
 SWN.itemIconPath = "systems/swnr/assets/icons/game-icons.net/item-icons";

@@ -1,0 +1,28 @@
+name: 'Warrior'
+type: feature
+img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+folder: pASyHKNQ4xMYqNEV
+system:
+  description: '<p>Attack bonus equals your level. Gain 2 extra maximum hit points every level. Extra Warrior focus pick at level 1. Has the Killing Blow and Veteran''s Luck class abilities (add those features too).</p>'
+  favorite: false
+  level: 1
+  type: class
+  poolsGranted: []
+  progression:
+    attack: full
+    hpPerLevel: 2
+    partial: false
+    doubledAttack: none
+    doubledHpPerLevel: 0
+effects: []
+flags: {}
+ownership:
+  default: 0
+_stats:
+  coreVersion: '14.365'
+  systemId: swnr
+  createdTime: 1765645200000
+  modifiedTime: 1765645200000
+_id: 7xFWwe5fg9I9D1lU
+sort: 0
+_key: '!items!7xFWwe5fg9I9D1lU'

@@ -711,6 +711,13 @@
           },
           "type": {
             "label": "Type"
+          },
+          "progression": {
+            "attack": { "label": "Attack Bonus Progression" },
+            "hpPerLevel": { "label": "Extra HP per Level" },
+            "partial": { "label": "Partial Class" },
+            "doubledAttack": { "label": "If Taken Twice: Attack Progression" },
+            "doubledHpPerLevel": { "label": "If Taken Twice: Extra HP per Level" }
           }
         }
       },
@@ -2317,7 +2324,20 @@
     "featureTypes": {
       "focus": "Focus",
       "edge": "Edge",
-      "feature": "Feature"
+      "feature": "Feature",
+      "class": "Class"
+    },
+    "progression": {
+      "legend": "Class Progression",
+      "help": "Set this for classes, partial classes and Edges that change attack bonus or hit points. The character uses the best attack progression it has and adds up the extra HP per level.",
+      "abAutomatedHint": "Calculated from the character's class, partial classes and Edges.",
+      "attack": {
+        "none": "No change",
+        "half": "Half level (Expert, Psychic, Mage partials)",
+        "full": "Full level (Warrior, On Target)",
+        "mage": "Mage (+1 at 5, +2 at 10)",
+        "partialWarrior": "Partial Warrior (half level +1, +2 from 5)"
+      }
     },
     "featureLabel": "Features (Edge/Focus)",
     "vehicleTypes": {
