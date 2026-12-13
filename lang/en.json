@@ -1974,6 +1974,16 @@
       "tweaks": "Tweaks"
     },
     "settings": {
+      "gameMode": "Game",
+      "gameModeHint": "Which Without Number game this world runs. Choosing a game sets its rule toggles, currency and languages below (you can still change them afterwards) and themes the sheets. Custom leaves every setting as you set it. Changing this reloads the world.",
+      "gameModeApplied": "Applied the {game} rules preset.",
+      "gameModes": {
+        "custom": "Custom (set each rule yourself)",
+        "swn": "Stars Without Number",
+        "wwn": "Worlds Without Number",
+        "cwn": "Cities Without Number",
+        "awn": "Ashes Without Number"
+      },
       "damageRoll": "Auto Damage Roll",
       "damageRollHint": "Automatically roll damage for attacks?",
       "currency": {

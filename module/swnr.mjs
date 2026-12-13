@@ -11,6 +11,7 @@ import { SWNFactionSheet } from './sheets/faction-sheet.mjs';
 // Import helper/utility classes and constants.
 import { SWN } from './helpers/config.mjs';
 import { registerSettings, addLanguagePreset } from './helpers/register-settings.mjs';
+import * as gameMode from './helpers/game-mode.mjs';
 import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
 import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
@@ -44,6 +45,7 @@ globalThis.swnr = {
     ...refreshHelpers,
     ...refreshOrchestrator,
   },
+  gameMode,
   // Global refresh functions
   refreshScene: () => refreshOrchestrator.refreshMany({ cadence: 'scene' }),
   refreshDay: () => refreshOrchestrator.refreshMany({ cadence: 'day' }),
@@ -59,6 +61,7 @@ Hooks.once('init', function () {
   CONFIG.SWN.poolMutex = new Map();
   CONFIG.SWN.poolResourceNames = ["Effort", "Slots", "Points", "Strain", "Uses"];
 
+  gameMode.registerGameModeSetting();
   registerSettings();
 
   /**
@@ -203,6 +206,7 @@ function initializeLanguageSettings() {
 /* -------------------------------------------- */
 
 Hooks.once('ready', async function () {
+  gameMode.applyGameModeBodyClass();
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
   Hooks.on('hotbarDrop', (_bar, data, slot) => {
 
