@@ -97,6 +97,52 @@ export function registerGameModeSetting() {
   });
 }
 
+/** Client setting: which sheet theme this user sees. */
+export const SHEET_THEME_SETTING = "sheetTheme";
+
+/**
+ * Register the per-user sheet theme setting. "game" follows the world's Game
+ * setting; "classic" is the original look.
+ */
+export function registerSheetThemeSetting() {
+  const choices = {
+    game: "swnr.settings.sheetThemes.game",
+    classic: "swnr.settings.sheetThemes.classic",
+  };
+  for (const mode of GAME_MODES) {
+    choices[mode] = `swnr.settings.gameModes.${mode}`;
+  }
+
+  game.settings.register("swnr", SHEET_THEME_SETTING, {
+    name: "swnr.settings.sheetTheme",
+    hint: "swnr.settings.sheetThemeHint",
+    scope: "client",
+    config: true,
+    type: String,
+    choices,
+    default: "game",
+    onChange: () => applyGameModeBodyClass(),
+  });
+}
+
+/**
+ * The sheet theme in effect for this user: a game key, or "classic".
+ * @returns {"classic"|"swn"|"wwn"|"cwn"|"awn"}
+ */
+export function getSheetTheme() {
+  let choice = "game";
+  try {
+    choice = game.settings.get("swnr", SHEET_THEME_SETTING) ?? "game";
+  } catch {
+    // not registered yet
+  }
+  if (choice === "game") {
+    const mode = getGameMode();
+    return GAME_MODES.includes(mode) ? mode : "classic";
+  }
+  return choice;
+}
+
 /**
  * The active game, or "custom" when no game has been chosen.
  * @returns {"custom"|"swn"|"wwn"|"cwn"|"awn"}
@@ -119,14 +165,19 @@ export function isGameMode(mode) {
 }
 
 /**
- * Add a `swnr-game-<mode>` class to the document body so styles can be themed
- * per game. Safe to call repeatedly.
+ * Add `swnr-game-<mode>` and `swnr-theme-<theme>` classes to the document
+ * body. Sheet styles key off the theme class (see src/scss/themes). Safe to
+ * call repeatedly.
  */
 export function applyGameModeBodyClass() {
   const body = globalThis.document?.body;
-  if (!body) {return;}
-  for (const mode of ["custom", ...GAME_MODES]) {body.classList.remove(`swnr-game-${mode}`);}
-  body.classList.add(`swnr-game-${getGameMode()}`);
+  if (!body) {
+    return;
+  }
+  for (const mode of ["custom", "classic", ...GAME_MODES]) {
+    body.classList.remove(`swnr-game-${mode}`, `swnr-theme-${mode}`);
+  }
+  body.classList.add(`swnr-game-${getGameMode()}`, `swnr-theme-${getSheetTheme()}`);
 }
 
 /**
@@ -135,7 +186,9 @@ export function applyGameModeBodyClass() {
  */
 export async function applyGameModePreset(mode) {
   const preset = GAME_MODE_PRESETS[mode];
-  if (!preset) {return;}
+  if (!preset) {
+    return;
+  }
 
   await Promise.all(
     Object.entries(preset.toggles).map(([key, value]) =>

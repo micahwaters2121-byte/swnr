@@ -62,6 +62,7 @@ Hooks.once('init', function () {
   CONFIG.SWN.poolResourceNames = ["Effort", "Slots", "Points", "Strain", "Uses"];
 
   gameMode.registerGameModeSetting();
+  gameMode.registerSheetThemeSetting();
   registerSettings();
 
   /**

@@ -1,0 +1,347 @@
+@use "sass:map";
+
+// Per-game sheet themes.
+//
+// The active theme is a body class, `swnr-theme-<game>`, set from the world's
+// Game setting (or a player's own Sheet Theme choice) by helpers/game-mode.mjs.
+// `swnr-theme-classic` (and no class at all) leaves the original look alone.
+//
+// Each theme sets its own palette, so it looks the same whether Foundry is in
+// light or dark mode. Colours are applied through CSS variables (both Foundry
+// core's and this system's), with a few decorative rules on top.
+
+@font-face {
+  font-family: "SWNR Cinzel";
+  src: url("../assets/fonts/Cinzel[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Orbitron";
+  src: url("../assets/fonts/Orbitron[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Rajdhani";
+  src: url("../assets/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Share Tech Mono";
+  src: url("../assets/fonts/ShareTechMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Black Ops One";
+  src: url("../assets/fonts/BlackOpsOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "SWNR Special Elite";
+  src: url("../assets/fonts/SpecialElite-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+// $t keys:
+//   bg, bg-image   window background colour and layered image/gradient
+//   panel          background for headers, list headers, fieldsets
+//   text, muted    main and secondary text
+//   accent         highlights, active tab, focus, rollable hover glow
+//   border         lines and input borders
+//   input          input background
+//   heading-font   font for name, headings, tabs, list headers
+//   number-font    font for inputs and numbers
+//   header-bg      window title bar background
+//   header-text    window title bar text
+//   glow           text-shadow used for headings (or none)
+//   scheme         light | dark (sets color-scheme for native controls)
+@mixin game-theme($name, $t) {
+  body.swnr-theme-#{$name} .application.swnr {
+    color-scheme: map.get($t, scheme);
+
+    // Foundry core (v13/v14) variables used inside the window
+    --background: #{map.get($t, bg)};
+    --color-text-primary: #{map.get($t, text)};
+    --color-text-secondary: #{map.get($t, muted)};
+    --color-text-emphatic: #{map.get($t, accent)};
+    --color-border: #{map.get($t, border)};
+    --color-header-background: #{map.get($t, header-bg)};
+    --input-background-color: #{map.get($t, input)};
+    --input-text-color: #{map.get($t, text)};
+    --input-border-color: #{map.get($t, border)};
+    --input-focus-outline-color: #{map.get($t, accent)};
+    --button-background-color: #{map.get($t, panel)};
+    --button-border-color: #{map.get($t, border)};
+    --button-text-color: #{map.get($t, text)};
+    --button-hover-background-color: #{map.get($t, accent)};
+    --button-hover-text-color: #{map.get($t, bg)};
+    --color-form-label: #{map.get($t, text)};
+    --color-form-hint: #{map.get($t, muted)};
+
+    // Legacy core variables still used by this system's styles
+    --color-text-dark-primary: #{map.get($t, text)};
+    --color-text-dark-secondary: #{map.get($t, muted)};
+    --color-text-light-primary: #{map.get($t, text)};
+    --color-text-light-6: #{map.get($t, muted)};
+    --color-border-dark: #{map.get($t, border)};
+    --color-border-dark-tertiary: #{map.get($t, border)};
+    --color-border-light-primary: #{map.get($t, border)};
+    --color-bg-option: #{map.get($t, input)};
+    --color-bg-btn: #{map.get($t, panel)};
+
+    // This system's variables
+    --swnr-c-dark: #{map.get($t, text)};
+    --swnr-c-faint: #{map.get($t, panel)};
+    --swnr-c-beige: #{map.get($t, muted)};
+    --swnr-c-tan: #{map.get($t, muted)};
+    --swnr-c-groove: #{map.get($t, border)};
+    --border-color: #{map.get($t, border)};
+    --font-color: #{map.get($t, text)};
+    --second-font-color: #{map.get($t, muted)};
+    --active-font-color: #{map.get($t, accent)};
+    --input-focus-color: #{map.get($t, accent)};
+    --accent-color: #{map.get($t, accent)};
+    --portrait-icon-color: #{map.get($t, accent)};
+
+    color: map.get($t, text);
+    background: map.get($t, bg-image), map.get($t, bg);
+    border-color: map.get($t, border);
+
+    .window-header {
+      background: map.get($t, header-bg);
+      color: map.get($t, header-text);
+      border-bottom: 1px solid map.get($t, accent);
+      font-family: map.get($t, heading-font);
+      letter-spacing: 0.04em;
+    }
+
+    .window-content {
+      background: transparent;
+      color: map.get($t, text);
+    }
+
+    // Name, headings, tabs and list headers get the genre font
+    .sheet-header h1,
+    .sheet-header .charname input,
+    .sheet-header input[name="name"],
+    h1, h2, h3, h4, legend,
+    nav.tabs .item,
+    nav.sheet-tabs .item,
+    .items-header,
+    .resource-label {
+      font-family: map.get($t, heading-font);
+      color: map.get($t, text);
+      text-shadow: map.get($t, glow);
+    }
+
+    nav.tabs,
+    nav.sheet-tabs {
+      border-color: map.get($t, accent);
+
+      .item {
+        color: map.get($t, muted);
+        letter-spacing: 0.05em;
+
+        &.active {
+          color: map.get($t, accent);
+          text-shadow: map.get($t, glow);
+          border-bottom: 2px solid map.get($t, accent);
+        }
+
+        &:hover {
+          color: map.get($t, accent);
+        }
+      }
+    }
+
+    .items-header {
+      background: map.get($t, panel);
+      border: 1px solid map.get($t, border);
+    }
+
+    fieldset {
+      border: 1px solid map.get($t, border);
+      background: map.get($t, panel);
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: map.get($t, number-font);
+      color: map.get($t, text);
+      background: map.get($t, input);
+      border-color: map.get($t, border);
+
+      &:focus {
+        outline: 1px solid map.get($t, accent);
+        box-shadow: 0 0 4px map.get($t, accent);
+      }
+    }
+
+    input[readonly],
+    input.readonly {
+      opacity: 0.85;
+      background: transparent;
+    }
+
+    a,
+    .item-control,
+    .item-controls a {
+      color: map.get($t, muted);
+
+      &:hover {
+        color: map.get($t, accent);
+      }
+    }
+
+    .rollable:hover,
+    .rollable:focus {
+      color: map.get($t, accent);
+      text-shadow: 0 0 8px map.get($t, accent);
+    }
+
+    .profile-img {
+      border: 1px solid map.get($t, accent);
+    }
+
+    @content;
+  }
+}
+
+// Worlds Without Number: an illuminated manuscript. Aged parchment, iron-gall
+// ink, oxblood rubrication and carved-capital headings.
+@include game-theme(wwn, (
+  scheme: light,
+  bg: #efe2c2,
+  bg-image: (radial-gradient(ellipse at center, rgba(255, 248, 225, 0.55) 0%, rgba(160, 120, 60, 0.18) 100%)),
+  panel: rgba(122, 82, 36, 0.10),
+  text: #2b1d0e,
+  muted: #6b5233,
+  accent: #8a1c1c,
+  border: #9c7a4b,
+  input: rgba(255, 250, 235, 0.65),
+  heading-font: ("SWNR Cinzel", "Cinzel", serif),
+  number-font: (Georgia, "Times New Roman", serif),
+  header-bg: (linear-gradient(180deg, #5a1414 0%, #3d0d0d 100%)),
+  header-text: #f3e6c4,
+  glow: none,
+)) {
+  .sheet-header {
+    border-bottom: 3px double #8a1c1c;
+  }
+  .items-header {
+    border-left: 3px solid #8a1c1c;
+  }
+  .profile-img {
+    box-shadow: 0 0 0 3px #efe2c2, 0 0 0 4px #9c7a4b;
+  }
+}
+
+// Stars Without Number: a starship bridge console. Deep space navy, cyan
+// holo-readouts, a faint sensor grid.
+@include game-theme(swn, (
+  scheme: dark,
+  bg: #0b1424,
+  bg-image: (
+    linear-gradient(rgba(90, 200, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 200, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse at top, rgba(40, 90, 160, 0.35) 0%, transparent 70%)
+  ),
+  panel: rgba(70, 170, 255, 0.08),
+  text: #d6ecff,
+  muted: #7fa3c4,
+  accent: #45d0ff,
+  border: rgba(69, 208, 255, 0.35),
+  input: rgba(4, 12, 24, 0.75),
+  heading-font: ("SWNR Orbitron", "Orbitron", sans-serif),
+  number-font: ("SWNR Share Tech Mono", monospace),
+  header-bg: (linear-gradient(90deg, #06101e 0%, #12305a 50%, #06101e 100%)),
+  header-text: #9fe6ff,
+  glow: (0 0 6px rgba(69, 208, 255, 0.45)),
+)) {
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+
+  .sheet-header,
+  fieldset,
+  .items-header {
+    border-radius: 2px;
+    box-shadow: inset 0 0 10px rgba(69, 208, 255, 0.10);
+  }
+  .items-header {
+    border-left: 3px solid #45d0ff;
+  }
+}
+
+// Cities Without Number: neon-soaked street. Near-black, hot magenta and
+// electric cyan, scanlines.
+@include game-theme(cwn, (
+  scheme: dark,
+  bg: #0d0a14,
+  bg-image: (
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse at bottom left, rgba(255, 0, 170, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at top right, rgba(0, 240, 255, 0.14) 0%, transparent 55%)
+  ),
+  panel: rgba(255, 0, 170, 0.07),
+  text: #f3e9ff,
+  muted: #a993c4,
+  accent: #ff2bd6,
+  border: rgba(0, 240, 255, 0.40),
+  input: rgba(10, 4, 20, 0.80),
+  heading-font: ("SWNR Rajdhani", "Rajdhani", sans-serif),
+  number-font: ("SWNR Share Tech Mono", monospace),
+  header-bg: (linear-gradient(90deg, #1a0526 0%, #2a0a3a 50%, #04232a 100%)),
+  header-text: #00f0ff,
+  glow: (0 0 6px rgba(255, 43, 214, 0.75), 0 0 12px rgba(255, 43, 214, 0.35)),
+)) {
+  .sheet-header h1,
+  .sheet-header input[name="name"] {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .items-header {
+    border-left: 3px solid #00f0ff;
+    text-transform: uppercase;
+  }
+  nav.tabs .item.active,
+  nav.sheet-tabs .item.active {
+    border-bottom-color: #00f0ff;
+  }
+}
+
+// Ashes Without Number: a scavenged wasteland kit. Rusted steel, olive drab,
+// stencilled labels and typewritten fields.
+@include game-theme(awn, (
+  scheme: dark,
+  bg: #23201a,
+  bg-image: (
+    radial-gradient(circle at 15% 20%, rgba(150, 70, 20, 0.22) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(110, 50, 15, 0.20) 0%, transparent 40%),
+    linear-gradient(180deg, rgba(70, 72, 40, 0.30) 0%, rgba(20, 18, 14, 0.40) 100%)
+  ),
+  panel: rgba(196, 98, 34, 0.10),
+  text: #e8dcc2,
+  muted: #a8987a,
+  accent: #d86a1e,
+  border: #6b5a3e,
+  input: rgba(15, 13, 10, 0.70),
+  heading-font: ("SWNR Black Ops One", "Black Ops One", sans-serif),
+  number-font: ("SWNR Special Elite", "Courier New", monospace),
+  header-bg: (repeating-linear-gradient(45deg, #2b2a1c 0px, #2b2a1c 10px, #33311f 10px, #33311f 20px)),
+  header-text: #e0b55a,
+  glow: none,
+)) {
+  .sheet-header {
+    border-bottom: 2px dashed #6b5a3e;
+  }
+  .items-header {
+    border-left: 4px solid #d86a1e;
+    letter-spacing: 0.06em;
+  }
+  label,
+  .stat-bonus {
+    font-family: "SWNR Special Elite", "Courier New", monospace;
+  }
+}
