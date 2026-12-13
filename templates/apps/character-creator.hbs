@@ -1,0 +1,146 @@
+{{!-- Character Creator (module/apps/character-creator.mjs) --}}
+<div class="creator">
+  <p class="hint">{{localize "swnr.creator.intro"}}</p>
+
+  <section class="step done">
+    <h3><span class="num">1</span> {{localize "swnr.creator.name"}}</h3>
+    <div class="line">
+      <input class="name" type="text" name="name" value="{{actor.name}}">
+      <select name="game" {{#if lockGame}}disabled{{/if}} data-tooltip="{{localize 'swnr.creator.gameHint'}}">
+        {{selectOptions gameOptions selected=gameKey valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </section>
+
+  <section class="step {{#if steps.attributes}}done{{/if}}">
+    <h3><span class="num">2</span> {{localize "swnr.creator.attributes"}}</h3>
+    <div class="scores">
+      {{#each stats}}<span><b>{{label}}</b> {{value}} <small>({{numberFormat mod decimals=0 sign=true}})</small></span>{{/each}}
+    </div>
+    {{#if steps.attributes}}
+      {{#if canFourteen}}
+      <p class="hint">{{localize "swnr.creator.fourteenHint"}}</p>
+      <div class="line">
+        <select name="fourteen">
+          <option value="">—</option>
+          {{#each stats}}<option value="{{key}}" {{#if (eq ../draft.fourteen key)}}selected{{/if}}>{{label}} ({{value}})</option>{{/each}}
+        </select>
+        <a class="button-link" data-action="setFourteen"><i class="fas fa-arrow-up"></i> {{localize "swnr.creator.setFourteen"}}</a>
+      </div>
+      {{/if}}
+    {{else if showArray}}
+      <p class="hint">{{localize "swnr.creator.arrayHint"}}</p>
+      <div class="array-grid">
+        {{#each stats}}
+        <label>{{label}}
+          <select name="array_{{key}}">
+            <option value="">—</option>
+            {{#each ../arrayValues}}<option value="{{this}}" {{#if (eq (lookup ../../draft (concat "array_" ../key)) (concat this ""))}}selected{{/if}}>{{this}}</option>{{/each}}
+          </select>
+        </label>
+        {{/each}}
+      </div>
+      <div class="line"><a class="button-link primary" data-action="applyArray"><i class="fas fa-check"></i> {{localize "swnr.creator.applyArray"}}</a></div>
+    {{else}}
+      <p class="hint">{{localize "swnr.creator.attributesHint"}}</p>
+      <div class="line">
+        <a class="button-link primary" data-action="rollAttributes"><i class="fas fa-dice"></i> {{localize "swnr.creator.rollAttributes"}}</a>
+        <a class="button-link" data-action="useArray"><i class="fas fa-list-ol"></i> {{localize "swnr.creator.useArray"}}</a>
+      </div>
+    {{/if}}
+  </section>
+
+  <section class="step {{#if steps.skills}}done{{/if}}">
+    <h3><span class="num">3</span> {{localize "swnr.creator.background"}}</h3>
+    <div class="line">
+      <input type="text" name="background" value="{{sys.background}}" placeholder="{{localize 'swnr.creator.backgroundPlaceholder'}}">
+    </div>
+    {{#if steps.skills}}
+      <p>{{localize "swnr.creator.skillsDone"}}</p>
+    {{else}}
+      <p class="hint">{{localize "swnr.creator.skillsHint"}}</p>
+      <div class="pick-grid">
+        <label>{{localize "swnr.creator.freeSkill"}}
+          <select name="freeSkill"><option value="">—</option>{{selectOptions skillOptions selected=draft.freeSkill valueAttr="value" labelAttr="label"}}</select></label>
+        <label>{{localize "swnr.creator.backgroundSkill"}}
+          <select name="skill1"><option value="">—</option>{{selectOptions skillOptions selected=draft.skill1 valueAttr="value" labelAttr="label"}}</select></label>
+        <label>{{localize "swnr.creator.backgroundSkill"}}
+          <select name="skill2"><option value="">—</option>{{selectOptions skillOptions selected=draft.skill2 valueAttr="value" labelAttr="label"}}</select></label>
+        <label>{{localize "swnr.creator.bonusSkill"}}
+          <select name="bonusSkill"><option value="">—</option>{{selectOptions skillOptions selected=draft.bonusSkill valueAttr="value" labelAttr="label"}}</select></label>
+      </div>
+      <div class="line">
+        <a class="button-link {{#if canSkills}}primary{{else}}faded{{/if}}" {{#if canSkills}}data-action="applySkills"{{/if}}><i class="fas fa-check"></i> {{localize "swnr.creator.applySkills"}}</a>
+      </div>
+      {{#unless canSkills}}<p class="hint">{{localize "swnr.creator.afterAttributes"}}</p>{{/unless}}
+    {{/if}}
+  </section>
+
+  <section class="step {{#if steps.class}}done{{/if}}">
+    <h3><span class="num">4</span> {{#if usesClasses}}{{localize "swnr.creator.class"}}{{else}}{{localize "swnr.creator.edges"}}{{/if}}</h3>
+    {{#if steps.class}}
+      <p>{{#if classSummary}}{{classSummary}}{{else}}{{localize "swnr.creator.edgesDone"}}{{/if}}</p>
+    {{else if noClassData}}
+      <p class="hint">{{localize "swnr.creator.noClassData"}}</p>
+    {{else}}
+      {{#if usesClasses}}
+        <p class="hint">{{localize "swnr.creator.classHint"}}</p>
+        <div class="pick-grid">
+          <label>{{localize "swnr.creator.class"}}
+            <select name="classPick"><option value="">—</option>{{selectOptions fullClassOptions selected=draft.classPick valueAttr="value" labelAttr="label"}}</select></label>
+          {{#if classIsAdventurer}}
+          <label>{{localize "swnr.creator.partial"}}
+            <select name="partial1"><option value="">—</option>{{selectOptions partialOptions selected=draft.partial1 valueAttr="value" labelAttr="label"}}</select></label>
+          <label>{{localize "swnr.creator.partial"}}
+            <select name="partial2"><option value="">—</option>{{selectOptions partialOptions selected=draft.partial2 valueAttr="value" labelAttr="label"}}</select></label>
+          {{/if}}
+        </div>
+      {{else}}
+        <p class="hint">{{localize "swnr.creator.edgesHint"}}</p>
+        <div class="pick-grid">
+          <label>{{localize "swnr.creator.edge"}}
+            <select name="edge1"><option value="">—</option>{{selectOptions edgeOptions selected=draft.edge1 valueAttr="value" labelAttr="label"}}</select></label>
+          <label>{{localize "swnr.creator.edge"}}
+            <select name="edge2"><option value="">—</option>{{selectOptions edgeOptions selected=draft.edge2 valueAttr="value" labelAttr="label"}}</select></label>
+        </div>
+      {{/if}}
+      <div class="line">
+        <a class="button-link {{#if canClass}}primary{{else}}faded{{/if}}" {{#if canClass}}data-action="applyClass"{{/if}}><i class="fas fa-check"></i> {{localize "swnr.creator.applyClass"}}</a>
+      </div>
+    {{/if}}
+  </section>
+
+  <section class="step {{#if steps.foci}}done{{/if}}">
+    <h3><span class="num">5</span> {{localize "swnr.creator.foci"}}</h3>
+    {{#if steps.foci}}
+      <p>{{fociSummary}}</p>
+    {{else}}
+      <p class="hint">{{localize "swnr.creator.fociHint"}}</p>
+      <div class="pick-grid">
+        {{#each fociSlots}}
+        <label>{{localize "swnr.creator.focus"}}
+          <select name="focus{{index}}"><option value="">—</option>{{selectOptions ../fociOptions selected=value valueAttr="value" labelAttr="label"}}</select></label>
+        {{/each}}
+      </div>
+      <div class="line">
+        <a class="button-link {{#if canFoci}}primary{{else}}faded{{/if}}" {{#if canFoci}}data-action="applyFoci"{{/if}}><i class="fas fa-check"></i> {{localize "swnr.creator.applyFoci"}}</a>
+      </div>
+      {{#unless canFoci}}<p class="hint">{{localize "swnr.creator.afterClass"}}</p>{{/unless}}
+    {{/if}}
+  </section>
+
+  <section class="step {{#if steps.hp}}done{{/if}}">
+    <h3><span class="num">6</span> {{localize "swnr.creator.hp"}}</h3>
+    {{#if steps.hp}}
+      <p><b>{{hp}}</b> {{localize "swnr.creator.hpTotal"}} · {{localize "swnr.creator.attackBonus"}} {{numberFormat ab decimals=0 sign=true}}</p>
+    {{else}}
+      <a class="button-link {{#if canHp}}primary{{else}}faded{{/if}}" {{#if canHp}}data-action="rollHp"{{/if}}><i class="fas fa-heart"></i> {{localize "swnr.creator.rollHp"}}</a>
+      {{#unless canHp}}<p class="hint">{{localize "swnr.creator.afterClass"}}</p>{{/unless}}
+    {{/if}}
+  </section>
+
+  <footer class="line center-line">
+    <a class="button-link {{#if allDone}}primary{{/if}}" data-action="finish"><i class="fas fa-check"></i> {{localize "swnr.creator.finish"}}</a>
+  </footer>
+  <p class="hint center">{{#if allDone}}{{localize "swnr.creator.finishReady"}}{{else}}{{localize "swnr.creator.finishHint"}}{{/if}}</p>
+</div>
