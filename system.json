@@ -2,7 +2,7 @@
   "id": "swnr",
   "title": "Systems Without Number (Stars, Cities, Worlds, and Ashes)",
   "description": "The Stars, Cities, Worlds, and Ashes Without Number System for FoundryVTT!",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "authors": [
     {
       "name": "wintersleepAI",
@@ -88,10 +88,10 @@
       "paths": ["css", "lang", "templates"]
     }
   },
-  "url": "https://github.com/wintersleepAI/swnr",
+  "url": "https://github.com/micahwaters2121-byte/swnr",
   "license": "LICENSE.txt",
   "readme": "README.md",
-  "bugs": "https://github.com/wintersleepAI/swnr/issues",
+  "bugs": "https://github.com/micahwaters2121-byte/swnr/issues",
   "changelog": "CHANGELOG.md",
   "media": [
     {
@@ -274,7 +274,7 @@
     }
   ],
   "socket": false,
-  "manifest": "https://github.com/wintersleepAI/swnr/releases/latest/download/system.json", 
+  "manifest": "https://github.com/micahwaters2121-byte/swnr/releases/latest/download/system.json", 
   "download": "",
   "background": "systems/swnr/assets/art/GrzegorzPedrycz_HEGEMON.webp",
   "grid": {
